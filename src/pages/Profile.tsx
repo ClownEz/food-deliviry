@@ -103,6 +103,7 @@ function ProfilePage() {
               { label: 'Телефон', value: user?.phone },
               { label: 'Адрес', value: user?.address },
               { label: 'Email', value: user?.email },
+              { label: 'Бонусы', value: user ? `${user.bonus_balance} Br` : '0 Br' },
             ].map(({ label, value }) => (
               <div key={label}>
                 <p className="text-xs text-gray-500">{label}</p>
@@ -149,8 +150,23 @@ function ProfilePage() {
               <div className="mt-2 text-sm text-gray-500">
                 {order.items?.map((i) => i.dish?.name).join(', ')}
               </div>
-              <div className="mt-1 text-sm font-semibold text-gray-900">
-                {order.total} Br
+              <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                <span className="font-semibold text-gray-900">{order.total.toFixed(2)} Br</span>
+                {order.delivery_fee > 0 && (
+                  <span className="text-gray-500">Доставка: {order.delivery_fee.toFixed(2)} Br</span>
+                )}
+                {order.distance_km > 0 && (
+                  <span className="text-gray-500">{order.distance_km.toFixed(1)} км</span>
+                )}
+                {order.bonus_earned > 0 && (
+                  <span className="text-green-600">+{order.bonus_earned.toFixed(2)} бонусов</span>
+                )}
+                {order.bonus_used > 0 && (
+                  <span className="text-purple-600">-{order.bonus_used.toFixed(2)} бонусов</span>
+                )}
+                {order.promo_discount > 0 && (
+                  <span className="text-green-600">Скидка {order.promo_discount}%</span>
+                )}
               </div>
             </div>
           ))}

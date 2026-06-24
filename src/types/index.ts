@@ -31,6 +31,7 @@ export interface User {
   phone: string;
   address: string;
   role: number;
+  bonus_balance: number;
 }
 
 export interface AuthResponse {
@@ -52,6 +53,14 @@ export interface Order {
   status: string;
   total: number;
   delivery_address: string;
+  delivery_fee: number;
+  distance_km: number;
+  bonus_earned: number;
+  bonus_used: number;
+  promo_discount: number;
+  phone: string;
+  payment_method: string;
+  comment?: string;
   created_at: string;
   items: OrderItem[];
 }
@@ -67,4 +76,21 @@ export interface CartUpdateRequest {
 
 export interface OrderCreateRequest {
   delivery_address: string;
+  phone: string;
+  payment_method: string;
+  comment?: string | null;
+  latitude: number;
+  longitude: number;
+  promo_code?: string | null;
+  bonus_use?: number;
+}
+
+export interface PromoCode {
+  id: number;
+  code: string;
+  discount_percent: number;
+  is_active: boolean;
+  max_uses: number;
+  current_uses: number;
+  created_at: string;
 }

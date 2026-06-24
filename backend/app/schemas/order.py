@@ -39,6 +39,10 @@ class OrderCreate(BaseModel):
     phone: str
     payment_method: str
     comment: str | None = None
+    latitude: float
+    longitude: float
+    promo_code: str | None = None
+    bonus_use: float = 0
 
 
 class OrderOut(BaseModel):
@@ -47,6 +51,11 @@ class OrderOut(BaseModel):
     status: str
     total: float
     delivery_address: str
+    delivery_fee: float = 0
+    distance_km: float = 0
+    bonus_earned: float = 0
+    bonus_used: float = 0
+    promo_discount: int = 0
     phone: str
     payment_method: str
     comment: str | None = None
@@ -71,3 +80,25 @@ class OrderMessageOut(BaseModel):
 
 class OrderStatus(BaseModel):
     status : str
+
+
+class PromoCodeValidate(BaseModel):
+    code: str
+
+
+class PromoCodeCreate(BaseModel):
+    code: str
+    discount_percent: int
+    max_uses: int = 0
+
+
+class PromoCodeOut(BaseModel):
+    id: int
+    code: str
+    discount_percent: int
+    is_active: bool
+    max_uses: int = 0
+    current_uses: int = 0
+    created_at: datetime
+
+    model_config = {"from_attributes": True}

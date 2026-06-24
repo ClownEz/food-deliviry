@@ -41,7 +41,7 @@ export default function Cart() {
               </div>
               <div className="flex justify-between text-sm text-gray-600">
                 <span>Доставка</span>
-                <span className="text-green-600">Бесплатно</span>
+                <span className="text-green-600">От 0 Br (до 3 км бесплатно)</span>
               </div>
               <hr className="border-gray-200" />
               <div className="flex justify-between text-lg font-bold text-gray-900">

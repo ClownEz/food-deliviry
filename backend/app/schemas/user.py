@@ -22,6 +22,7 @@ class UserResponse(BaseModel):
     phone: str
     address: str
     role: int = 0
+    bonus_balance: float = 0
     created_at: datetime
 
     model_config = {"from_attributes": True}
